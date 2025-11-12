@@ -1,3 +1,7 @@
+function randomNumber() {
+    return Math.floor(Math.random() * 255);
+}
+
 function makeGrid(size) {
     
     // Event handler for changing grid size
@@ -13,11 +17,22 @@ function makeGrid(size) {
         parentContainer.appendChild(gridCol);
 
         for (let k = 0; k < size; k++) {
+            let opacity = 0.1;
             const gridSquare = document.createElement("div");
             gridSquare.classList.add("grid-square");
 
             gridSquare.addEventListener("mouseover", () => {
-                gridSquare.classList.add("square-color");
+                
+                //Switch between plain color and random color
+                //gridSquare.style.backgroundColor = "black";
+                gridSquare.style.backgroundColor = `rgb(${randomNumber()}, ${randomNumber()}, ${randomNumber()})`;
+                
+
+                // Control rate of opacity increase
+                gridSquare.style.opacity = opacity;
+                if (opacity < 1) {
+                    opacity += 0.1;
+                }
             })
 
             gridCol.appendChild(gridSquare);
